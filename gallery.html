@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Eagles Centre Church Uganda</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1c1917',
+                        accent: '#2563EB',
+                        warm: '#d97706',
+                        surface: '#fafaf9',
+                        'surface-alt': '#f5f5f4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #2563EB;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Infinite Carousel Animation for the Gallery */
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-scroll {
+            animation: scroll 30s linear infinite;
+        }
+
+        .animate-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        /* Masonry Grid Setup */
+        .masonry {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .masonry {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-primary font-sans antialiased overflow-x-hidden">
+
+    <header
+        class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+
+                <a href="index.html" class="flex-shrink-0 flex items-center group cursor-pointer h-full py-3">
+                    <img src="assets/img/logo.png" alt="The Pomainos Ministries Logo"
+                        class="h-16 w-auto object-contain drop-shadow-sm transform group-hover:scale-105 transition-transform duration-300">
+                </a>
+
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="index.html"
+                        class="nav-link text-primary hover:text-accent font-semibold transition-colors text-sm uppercase tracking-wider relative pb-1">Home</a>
+                    <a href="about.html"
+                        class="nav-link text-primary hover:text-accent font-semibold transition-colors text-sm uppercase tracking-wider relative pb-1">About</a>
+                    <a href="ministries.html"
+                        class="nav-link text-primary hover:text-accent font-semibold transition-colors text-sm uppercase tracking-wider relative pb-1">Ministries</a>
+                    <a href="events.html"
+                        class="nav-link text-primary hover:text-accent font-semibold transition-colors text-sm uppercase tracking-wider relative pb-1">Events</a>
+
+                    <a href="#"
+                        class="text-accent font-bold transition-colors text-sm uppercase tracking-wider relative border-b-2 border-accent pb-1">Gallery</a>
+
+                    <a href="contact.html"
+                        class="bg-primary text-white font-bold px-6 lg:px-8 py-3 rounded-full hover:bg-accent hover:shadow-lg transition-all transform hover:-translate-y-1 font-heading text-sm uppercase tracking-widest ml-2 duration-300">
+                        Contact Us
+                    </a>
+                </nav>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-primary hover:text-accent focus:outline-none p-2 transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-stone-200 absolute top-24 left-0 w-full shadow-lg transition-all duration-300">
+            <div class="px-6 py-6 flex flex-col space-y-5">
+                <a href="index.html"
+                    class="text-primary hover:text-accent font-semibold text-sm uppercase tracking-wider block py-2 border-b border-stone-100">Home</a>
+                <a href="about.html"
+                    class="text-primary hover:text-accent font-semibold text-sm uppercase tracking-wider block py-2 border-b border-stone-100">About</a>
+                <a href="ministries.html"
+                    class="text-primary hover:text-accent font-semibold text-sm uppercase tracking-wider block py-2 border-b border-stone-100">Ministries</a>
+                <a href="events.html"
+                    class="text-primary hover:text-accent font-semibold text-sm uppercase tracking-wider block py-2 border-b border-stone-100">Events</a>
+                <a href="#"
+                    class="text-accent font-bold text-sm uppercase tracking-wider block py-2 border-b border-stone-100">Gallery</a>
+                <a href="contact.html"
+                    class="bg-primary text-white font-bold px-6 py-4 rounded-full hover:bg-accent transition-all text-sm uppercase tracking-widest text-center mt-2 w-full">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section
+        class="relative pt-32 pb-32 lg:pt-48 lg:pb-40 flex items-center min-h-[50vh] bg-[url('assets/img/women2.jpeg')] bg-top bg-cover bg-center bg-fixed bg-no-repeat mt-24">
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-[#1c1917]/95 via-[#1c1917]/70 to-[#1c1917]/30 z-0 pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
+            <span class="text-warm font-bold tracking-widest uppercase text-sm mb-4 block" data-aos="fade-up"
+                data-aos-once="false">Life at Eagles Centre</span>
+            <h1 class="text-5xl md:text-7xl font-heading font-black text-white tracking-tighter mb-6 leading-none drop-shadow-lg"
+                data-aos="zoom-in" data-aos-once="false">
+                Our <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-[#60a5fa] to-[#fde68a]">Community.</span>
+            </h1>
+            <p class="mt-6 text-lg sm:text-xl text-stone-300 max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-md"
+                data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
+                Witness the joy, fellowship, and impact of our church family in action across our various ministries and
+                outreaches.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white relative z-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32">
+
+            <div id="graduation">
+                <div class="flex items-center justify-between mb-10 border-b border-stone-100 pb-4" data-aos="fade-up"
+                    data-aos-once="false">
+                    <div>
+                        <h2 class="text-3xl font-heading font-black text-primary tracking-tighter">School of Ministry
+                            Graduation</h2>
+                        <p class="text-stone-500 font-light mt-2">Equipping the next generation of leaders.</p>
+                    </div>
+                </div>
+
+                <div class="relative w-full flex overflow-hidden group cursor-ew-resize mt-8" data-aos="fade-up"
+                    data-aos-delay="100" data-aos-once="false">
+                    <div class="flex w-max animate-scroll gap-4 px-4 hover:pause">
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 1"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm10.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 2"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm2.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 3"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm3.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 4"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm4.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 5"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm5.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 6"></div>
+
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm6.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 1"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm7.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 2"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm8.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 3"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm9.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 4"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm1.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 5"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/tpm.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Graduation 6"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mens-unit">
+                <div class="flex items-center justify-between mb-10 border-b border-stone-100 pb-4" data-aos="fade-up"
+                    data-aos-once="false">
+                    <div>
+                        <h2 class="text-3xl font-heading font-black text-primary tracking-tighter">Men's Unit</h2>
+                        <p class="text-stone-500 font-light mt-2">Iron sharpening iron in fellowship and strength.</p>
+                    </div>
+                </div>
+                <div class="masonry" data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/men.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Men's Fellowship 1">
+                    </div>
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/men2.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Men's Fellowship 2">
+                    </div>
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/men3.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Men's Fellowship 3">
+                    </div>
+                </div>
+            </div>
+
+            <div id="womens-unit">
+                <div class="flex items-center justify-between mb-10 border-b border-stone-100 pb-4" data-aos="fade-up"
+                    data-aos-once="false">
+                    <div>
+                        <h2 class="text-3xl font-heading font-black text-primary tracking-tighter">Women's Unit</h2>
+                        <p class="text-stone-500 font-light mt-2">Empowering women in faith, family, and purpose.</p>
+                    </div>
+                </div>
+                <div class="masonry" data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/women.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Women's Fellowship 1">
+                    </div>
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/women4.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Women's Fellowship 2">
+                    </div>
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/women3.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Women's Fellowship 3">
+                    </div>
+                </div>
+            </div>
+
+            <div id="youth">
+                <div class="flex items-center justify-between mb-10 border-b border-stone-100 pb-4" data-aos="fade-up"
+                    data-aos-once="false">
+                    <div>
+                        <h2 class="text-3xl font-heading font-black text-primary tracking-tighter">Youth Activities</h2>
+                        <p class="text-stone-500 font-light mt-2">Vibrant energy, discipleship, and shaping the future.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative w-full flex overflow-hidden group cursor-ew-resize mt-8" data-aos="fade-up"
+                    data-aos-delay="100" data-aos-once="false">
+                    <div class="flex w-max animate-scroll gap-4 px-4 hover:pause" style="animation-direction: reverse;">
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 1"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth1.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 2"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth2.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 3"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth3.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 4"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth4.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 5"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth5.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 6"></div>
+
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth6.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 1"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth7.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 2"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth8.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 3"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth9.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 4"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth10.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 5"></div>
+                        <div class="w-72 sm:w-80 md:w-96 flex-shrink-0 overflow-hidden rounded-2xl shadow-md"><img
+                                src="assets/img/youth1.jpeg"
+                                class="w-full h-64 md:h-80 object-cover hover:scale-110 transition-transform duration-700"
+                                alt="Youth 6"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="children">
+                <div class="flex items-center justify-between mb-10 border-b border-stone-100 pb-4" data-aos="fade-up"
+                    data-aos-once="false">
+                    <div>
+                        <h2 class="text-3xl font-heading font-black text-primary tracking-tighter">Children & Teens</h2>
+                        <p class="text-stone-500 font-light mt-2">Laying the foundation of Kingdom values early.</p>
+                    </div>
+                </div>
+                <div class="masonry" data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/children2.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Children 1">
+                    </div>
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/children.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Children 2">
+                    </div>
+                    <div
+                        class="masonry-item rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                        <img src="assets/img/children2.jpeg"
+                            class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700"
+                            alt="Children 3">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+        
+    <section class="py-20 lg:py-24 bg-surface-alt relative z-20 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            ```
+            <div class="text-center mb-12" data-aos="fade-up" data-aos-once="false">
+                <span class="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">
+                    Ministry In Action
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-heading font-black text-primary tracking-tighter">
+                    Devotion Distribution Outreach
+                </h2>
+
+                <p class="mt-4 text-stone-600 font-light max-w-2xl mx-auto">
+                    Spreading the Word and impacting lives through the distribution of
+                    <em>The Shepherd's Voice</em>.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto" data-aos="zoom-in" data-aos-once="false">
+
+                <div class="bg-white p-4 rounded-3xl shadow-xl border border-stone-100">
+
+                    <video class="w-full h-[450px] rounded-2xl object-cover" autoplay muted loop playsinline preload="metadata"
+                        poster="assets/img/devotion-outreach-cover.jpg">
+                    
+                        <source src="assets/img/outreach.mp4" type="video/mp4">
+                    
+                        Your browser does not support the video tag.
+                    </video>
+
+                </div>
+
+            </div>
+
+        </div>
+        ```
+
+    </section>
+
+    <section class="py-24 lg:py-32 bg-white border-y border-stone-200 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 lg:mb-20" data-aos="fade-up" data-aos-once="false">
+                <span class="text-warm font-bold tracking-widest uppercase text-sm mb-4 block">Support The Vision</span>
+                <h2 class="text-4xl md:text-5xl font-heading font-black text-primary tracking-tighter">Giving &
+                    Partnership</h2>
+                <p class="mt-6 text-lg text-stone-600 max-w-2xl mx-auto font-light leading-relaxed">
+                    Your generous support enables us to spread the gospel, build the church, and support our community.
+                    Partner with The Pomainos Ministries today.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+
+                <div class="bg-surface-alt rounded-3xl p-8 lg:p-10 border border-stone-100 hover:shadow-2xl transition-all duration-300 group flex flex-col text-center"
+                    data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
+                    <div
+                        class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-accent mx-auto mb-6 shadow-sm border border-stone-200 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-heading font-extrabold text-primary mb-4">Worship Through Giving</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-8 font-light flex-1">
+                        Support the day-to-day operations of the church through your <strong>Tithes</strong>,
+                        <strong>Love Offerings</strong>, and <strong>Seeds of Faith</strong>.
+                    </p>
+                    <a href="#"
+                        class="inline-block bg-white border-2 border-accent text-accent px-8 py-3 rounded-full font-bold hover:bg-accent hover:text-white transition-colors duration-300 uppercase tracking-widest text-xs w-full">
+                        Give Online
+                    </a>
+                </div>
+
+                <div class="bg-primary rounded-3xl p-8 lg:p-10 border-t-4 border-warm shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col text-center transform lg:-translate-y-4"
+                    data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
+                    <div
+                        class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center text-warm mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-heading font-extrabold text-white mb-4">Media & Publishing</h3>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-8 font-light flex-1">
+                        Partner with us to fund <strong>The Shepherd's Voice Devotional</strong> production,
+                        <strong>Radio Programs</strong>, and <strong>Youth Reading Materials</strong>.
+                    </p>
+                    <a href="#"
+                        class="inline-block bg-warm text-white px-8 py-3 rounded-full font-bold hover:bg-yellow-600 transition-colors duration-300 uppercase tracking-widest text-xs w-full">
+                        Partner Now
+                    </a>
+                </div>
+
+                <div class="bg-surface-alt rounded-3xl p-8 lg:p-10 border border-stone-100 hover:shadow-2xl transition-all duration-300 group flex flex-col text-center"
+                    data-aos="fade-up" data-aos-delay="300" data-aos-once="false">
+                    <div
+                        class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-accent mx-auto mb-6 shadow-sm border border-stone-200 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-heading font-extrabold text-primary mb-4">Building Projects</h3>
+                    <p class="text-stone-500 text-sm leading-relaxed mb-8 font-light flex-1">
+                        Help us expand our physical capacity and establish permanent fellowship centers across nations
+                        through our <strong>Church Construction Projects</strong>.
+                    </p>
+                    <a href="#"
+                        class="inline-block bg-white border-2 border-accent text-accent px-8 py-3 rounded-full font-bold hover:bg-accent hover:text-white transition-colors duration-300 uppercase tracking-widest text-xs w-full">
+                        Support Building
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-surface-alt relative z-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-once="false">
+            <div
+                class="w-16 h-16 bg-white shadow-sm rounded-full flex items-center justify-center mx-auto mb-6 text-warm border border-stone-200 hover:scale-110 transition-transform duration-300">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                    </path>
+                </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-heading font-black text-primary mb-4 tracking-tighter">Stay Connected
+            </h2>
+            <p class="text-base sm:text-lg text-stone-600 mb-10 font-light max-w-2xl mx-auto">
+                Subscribe to our newsletter to receive the latest updates, event details, and The Shepherd's Voice
+                devotional directly in your inbox.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+                <input type="email" placeholder="Enter your email address"
+                    class="flex-1 px-6 py-4 text-base bg-white border border-stone-300 rounded-full focus:outline-none focus:border-warm focus:ring-2 focus:ring-warm/20 transition-all shadow-sm">
+                <button type="submit"
+                    class="bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-accent transition-all duration-300 uppercase tracking-widest text-sm shadow-md hover:shadow-lg transform hover:-translate-y-1 mt-2 sm:mt-0">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-[#151312] text-white pt-20 pb-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12 mb-16">
+                <div class="col-span-1 sm:col-span-2 md:col-span-1">
+                    <span
+                        class="font-heading font-black text-white text-2xl mb-4 block tracking-tighter hover:text-warm transition-colors cursor-pointer">EAGLES
+                        CENTRE</span>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                        Raising a People Who Reflect God's Image. A branch of The Pomainos Ministries located in Uganda.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Quick Links
+                    </h4>
+                    <ul class="space-y-4 text-sm text-stone-400 font-medium">
+                        <li><a href="index.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Home</a>
+                        </li>
+                        <li><a href="about.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">About
+                                Us</a></li>
+                        <li><a href="ministries.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Ministries</a>
+                        </li>
+                        <li><a href="events.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Events</a>
+                        </li>
+                        <li><a href="gallery.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Gallery</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Service Times
+                    </h4>
+                    <ul class="space-y-4 text-sm text-stone-400 font-medium">
+                        <li class="hover:text-white transition-colors"><span class="text-white block sm:inline">Sunday
+                                Life Class:</span> 9:00 AM EAT</li>
+                        <li class="hover:text-white transition-colors"><span
+                                class="text-white block sm:inline">Celebration Service:</span> 10:00 AM EAT</li>
+                        <li class="hover:text-white transition-colors"><span class="text-white block sm:inline">Word
+                                Encounter:</span> Wed, 6:00 PM EAT</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Our Location
+                    </h4>
+                    <p class="text-sm text-stone-400 font-medium leading-relaxed hover:text-white transition-colors">
+                        Eagles Centre Church<br>
+                        Mbarara, Western Uganda<br>
+                        Branch: Kampala, Uganda
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <p class="text-sm text-stone-500 font-light hover:text-stone-300 transition-colors cursor-default">
+                    &copy; 2026 Eagles Centre Church Uganda. All rights reserved.
+                </p>
+                <p class="text-sm text-stone-500 font-light hover:text-stone-300 transition-colors cursor-default">
+                    The Pomainos Ministries
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: false,
+            offset: 50,
+        });
+    </script>
+</body>
+
+</html>

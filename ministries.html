@@ -24,11 +24,11 @@
                         heading: ['Montserrat', 'sans-serif'],
                     },
                     colors: {
-                        primary: '#1c1917',
-                        accent: '#2563EB',
-                        warm: '#d97706',
-                        surface: '#fafaf9',
-                        'surface-alt': '#f5f5f4',
+                        primary: '#0a192f', /* Deep Navy from the logo text */
+                        accent: '#0284c7', /* Sky Blue from the globe */
+                        warm: '#dc2626', /* Vibrant Red from the 'T' */
+                        surface: '#f8fafc', /* Cool off-white */
+                        'surface-alt': '#f1f5f9', /* Soft slate gray */
                     }
                 }
             }
@@ -43,7 +43,7 @@
             height: 2px;
             bottom: -4px;
             left: 0;
-            background-color: #2563EB;
+            background-color: #0284c7;
             transition: width 0.3s ease;
         }
 
@@ -119,9 +119,9 @@
     </header>
 
     <section
-        class="relative pt-32 pb-40 lg:pt-48 lg:pb-48 flex items-center min-h-[60vh] bg-[url('assets/img/tpm14.jpeg')] bg-cover bg-top bg-center bg-fixed bg-no-repeat mt-24">
+        class="relative pt-32 pb-40 lg:pt-48 lg:pb-48 flex items-center min-h-[60vh] bg-[url('assets/img/tpm9.jpeg')] bg-cover bg-top bg-center bg-fixed bg-no-repeat mt-24">
         <div
-            class="absolute inset-0 bg-gradient-to-t from-[#1c1917]/95 via-[#1c1917]/70 to-[#1c1917]/30 z-0 pointer-events-none">
+            class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/60 to-transparent z-0 pointer-events-none">
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
@@ -130,16 +130,155 @@
             <h1 class="text-5xl md:text-7xl font-heading font-black text-white tracking-tighter mb-6 leading-none drop-shadow-lg"
                 data-aos="zoom-in" data-aos-once="false">
                 Our <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-[#60a5fa] to-[#fde68a]">Ministries.</span>
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-sky-300">Ministries.</span>
             </h1>
-            <p class="mt-6 text-lg sm:text-xl text-stone-300 max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-md"
+            <p class="mt-6 text-lg sm:text-xl text-sky-100 max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-md"
                 data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
                 Find your place, grow in your faith, and equip yourself for exploits in life and ministry.
             </p>
         </div>
     </section>
 
+    <!-- Natural Groups Section (Anchored to Homepage links) -->
     <section class="py-24 lg:py-32 bg-surface relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 lg:mb-20" data-aos="fade-up" data-aos-once="false">
+                <span class="text-accent font-bold tracking-widest uppercase text-sm mb-4 block">Natural Groups</span>
+                <h2 class="text-4xl md:text-5xl font-heading font-black text-primary tracking-tighter">Find Your Family
+                </h2>
+                <p class="mt-4 text-lg text-slate-600 font-light max-w-2xl mx-auto">
+                    We believe in the power of community. Our natural groups are designed to help you connect, grow, and
+                    serve alongside people in similar stages of life.
+                </p>
+            </div>
+
+            <!-- Men's Unit -->
+            <div id="men" class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 mb-24 scroll-mt-32"
+                data-aos="fade-up" data-aos-once="false">
+                <div class="w-full lg:w-1/2 relative group">
+                    <div
+                        class="absolute inset-0 bg-accent rounded-3xl transform translate-x-4 translate-y-4 opacity-20 transition-transform group-hover:translate-x-6 group-hover:translate-y-6 duration-500">
+                    </div>
+                    <img src="assets/img/men.jpeg" alt="Men's Unit"
+                        class="relative rounded-3xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="w-12 h-12 bg-sky-50 text-accent rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-heading font-black text-primary mb-4">Men's Unit</h3>
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
+                        The Men's Unit is dedicated to raising men who reflect God's image in their homes, workplaces,
+                        and communities. As iron sharpens iron, we gather for fellowship, accountability, and practical
+                        teaching to become the visionary leaders God has called us to be.
+                    </p>
+                    <a href="contact.html"
+                        class="inline-flex items-center text-accent font-bold uppercase tracking-widest text-sm hover:text-primary transition-colors">
+                        Join the Men's Unit &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Women's Unit -->
+            <div id="women" class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-16 mb-24 scroll-mt-32"
+                data-aos="fade-up" data-aos-once="false">
+                <div class="w-full lg:w-1/2 relative group">
+                    <div
+                        class="absolute inset-0 bg-warm rounded-3xl transform -translate-x-4 translate-y-4 opacity-20 transition-transform group-hover:-translate-x-6 group-hover:translate-y-6 duration-500">
+                    </div>
+                    <img src="assets/img/women.jpeg" alt="Women's Unit"
+                        class="relative rounded-3xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="w-12 h-12 bg-red-50 text-warm rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-heading font-black text-primary mb-4">Women's Unit</h3>
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
+                        A thriving sisterhood empowering women to discover their God-given purpose. Through prayer,
+                        mentorship, and deep fellowship, we support one another in faith, family, and professional life,
+                        equipping women to make a lasting impact.
+                    </p>
+                    <a href="contact.html"
+                        class="inline-flex items-center text-warm font-bold uppercase tracking-widest text-sm hover:text-primary transition-colors">
+                        Join the Women's Unit &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Youth Ministry -->
+            <div id="youth" class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 mb-24 scroll-mt-32"
+                data-aos="fade-up" data-aos-once="false">
+                <div class="w-full lg:w-1/2 relative group">
+                    <div
+                        class="absolute inset-0 bg-primary rounded-3xl transform translate-x-4 translate-y-4 opacity-10 transition-transform group-hover:translate-x-6 group-hover:translate-y-6 duration-500">
+                    </div>
+                    <img src="assets/img/youth1.jpeg" alt="Youth Ministry"
+                        class="relative rounded-3xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="w-12 h-12 bg-slate-100 text-primary rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-heading font-black text-primary mb-4">Youth Ministry</h3>
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
+                        Driven by our mission to raise committed youths through discipleship and mentorship. We provide
+                        a vibrant environment for teenagers and young adults to discover God's purpose, navigate life's
+                        challenges, and equip themselves for exploits.
+                    </p>
+                    <a href="contact.html"
+                        class="inline-flex items-center text-primary font-bold uppercase tracking-widest text-sm hover:text-accent transition-colors">
+                        Connect with the Youth &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Children's Church -->
+            <div id="children" class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-16 scroll-mt-32"
+                data-aos="fade-up" data-aos-once="false">
+                <div class="w-full lg:w-1/2 relative group">
+                    <div
+                        class="absolute inset-0 bg-accent rounded-3xl transform -translate-x-4 translate-y-4 opacity-20 transition-transform group-hover:-translate-x-6 group-hover:translate-y-6 duration-500">
+                    </div>
+                    <img src="assets/img/children1.jpeg" alt="Children's Church"
+                        class="relative rounded-3xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="w-12 h-12 bg-sky-50 text-accent rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-heading font-black text-primary mb-4">Children's Church</h3>
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
+                        Laying the foundation of Kingdom values early. We provide a safe, nurturing, and engaging space
+                        where children learn about God's love through interactive teachings, positive social
+                        interaction, and intentional guidance.
+                    </p>
+                    <a href="contact.html"
+                        class="inline-flex items-center text-accent font-bold uppercase tracking-widest text-sm hover:text-primary transition-colors">
+                        Learn More &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Grid Update -->
+    <section class="py-24 lg:py-32 bg-sky-50 relative z-20 border-y border-sky-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 lg:mb-20" data-aos="fade-up" data-aos-once="false">
                 <span class="text-warm font-bold tracking-widest uppercase text-sm mb-4 block">Our Programs</span>
@@ -148,13 +287,13 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-                <div class="bg-white rounded-2xl shadow-lg hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 group overflow-hidden flex flex-col border border-stone-100"
+                <div class="bg-white rounded-2xl shadow-lg hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 group overflow-hidden flex flex-col border-t-4 border-accent"
                     data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
                     <div class="h-56 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        <img src="assets/img/churchservice.jpeg"
                             alt="Sunday Life Class"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
                         <div class="absolute bottom-4 left-6 text-white font-bold tracking-widest text-sm uppercase">
                             Sundays, 9:00 AM EAT</div>
                     </div>
@@ -162,40 +301,39 @@
                         <h3
                             class="text-2xl font-heading font-extrabold text-primary mb-4 group-hover:text-accent transition-colors">
                             Sunday Life Class</h3>
-                        <p class="text-stone-600 leading-relaxed font-light text-base mb-4">A practical learning
+                        <p class="text-slate-600 leading-relaxed font-light text-base mb-4">A practical learning
                             environment where biblical principles are applied to everyday life. Topics include personal
                             development, relationships, financial wisdom, work ethics, self-awareness, and other
                             life-transforming subjects.</p>
                     </div>
                 </div>
 
-                <div class="bg-primary rounded-2xl shadow-2xl hover:-translate-y-3 transition-all duration-300 group overflow-hidden flex flex-col border-t-4 border-warm transform lg:scale-105"
+                <div class="bg-primary rounded-2xl shadow-2xl hover:-translate-y-3 transition-all duration-300 group overflow-hidden flex flex-col transform lg:scale-105"
                     data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
                     <div class="h-56 overflow-hidden relative">
-                        <img src="assets/img/women3.jpeg"
-                            alt="Celebration Service"
+                        <img src="assets/img/celebration.jpeg" alt="Celebration Service"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-                        <div class="absolute bottom-4 left-6 text-warm font-bold tracking-widest text-sm uppercase">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 text-white font-bold tracking-widest text-sm uppercase">
                             Sundays, 10:00 AM EAT</div>
                     </div>
                     <div class="p-8 flex-1 flex flex-col">
                         <h3
                             class="text-2xl font-heading font-extrabold text-white mb-4 group-hover:text-warm transition-colors">
                             Celebration Service</h3>
-                        <p class="text-stone-300 leading-relaxed font-light text-base mb-4">Our vibrant Sunday worship
+                        <p class="text-sky-100 leading-relaxed font-light text-base mb-4">Our vibrant Sunday worship
                             gathering where we experience the Word, worship, and the power of God. God's presence is
                             manifested through miracles, signs, wonders, healing, and transformation.</p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-lg hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 group overflow-hidden flex flex-col border border-stone-100"
+                <div class="bg-white rounded-2xl shadow-lg hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 group overflow-hidden flex flex-col border-t-4 border-accent"
                     data-aos="fade-up" data-aos-delay="300" data-aos-once="false">
                     <div class="h-56 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        <img src="assets/img/churchservice2.jpeg"
                             alt="Word Encounter"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
                         <div class="absolute bottom-4 left-6 text-white font-bold tracking-widest text-sm uppercase">
                             Wednesdays, 6:00 PM EAT</div>
                     </div>
@@ -203,7 +341,7 @@
                         <h3
                             class="text-2xl font-heading font-extrabold text-primary mb-4 group-hover:text-accent transition-colors">
                             Word Encounter</h3>
-                        <p class="text-stone-600 leading-relaxed font-light text-base mb-4">Our midweek service
+                        <p class="text-slate-600 leading-relaxed font-light text-base mb-4">Our midweek service
                             dedicated to the in-depth study of God's Word. The service includes an engaging
                             question-and-answer session that encourages participation and spiritual growth.</p>
                     </div>
@@ -212,12 +350,11 @@
         </div>
     </section>
 
-    <section class="bg-white overflow-hidden relative z-20 border-y border-stone-200">
+    <section class="bg-white overflow-hidden relative z-20 border-b border-stone-200">
         <div class="flex flex-col lg:flex-row">
             <div class="w-full lg:w-1/2 min-h-[400px] lg:min-h-[500px] relative group overflow-hidden"
                 data-aos="fade-right" data-aos-once="false">
-                <img src="assets/img/tpm17.jpeg"
-                    alt="School of Ministry"
+                <img src="assets/img/tpm17.jpeg" alt="School of Ministry"
                     class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105">
             </div>
 
@@ -228,7 +365,7 @@
                 <h2 class="text-3xl sm:text-4xl font-heading font-black text-primary mb-6 tracking-tighter">The Pomainos
                     School of Ministry (TPSOM)</h2>
 
-                <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-6 font-light">
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 font-light">
                     TPSOM is the discipleship-training arm of The Pomainos Ministries. Its curriculum is designed to
                     develop believers into mature disciples who follow Christ wholeheartedly.
                 </p>
@@ -240,28 +377,28 @@
                         <div
                             class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-center group cursor-default">
                             <div class="w-2 h-2 bg-accent rounded-full mr-3"></div>
-                            <span class="font-semibold text-stone-700 text-sm">School of Truth</span>
+                            <span class="font-semibold text-slate-700 text-sm">School of Truth</span>
                         </div>
                         <div
                             class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-center group cursor-default">
                             <div class="w-2 h-2 bg-accent rounded-full mr-3"></div>
-                            <span class="font-semibold text-stone-700 text-sm">School of Leadership</span>
+                            <span class="font-semibold text-slate-700 text-sm">School of Leadership</span>
                         </div>
                         <div
                             class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-center group cursor-default">
                             <div class="w-2 h-2 bg-accent rounded-full mr-3"></div>
-                            <span class="font-semibold text-stone-700 text-sm">School of Deliverance</span>
+                            <span class="font-semibold text-slate-700 text-sm">School of Deliverance</span>
                         </div>
                         <div
                             class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-center group cursor-default">
                             <div class="w-2 h-2 bg-warm rounded-full mr-3"></div>
-                            <span class="font-semibold text-stone-700 text-sm">TP Bible College</span>
+                            <span class="font-semibold text-slate-700 text-sm">TP Bible College</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-10">
-                    <a href="#"
+                    <a href="assets/img/TPSOM Brochure.pdf" download="TPSOM-Brochure.pdf"
                         class="inline-flex items-center text-accent font-bold uppercase tracking-widest text-sm hover:text-primary transition-colors group">
                         <svg class="w-5 h-5 mr-2 transform group-hover:-translate-y-1 transition-transform" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24">
@@ -277,8 +414,7 @@
         <div class="flex flex-col lg:flex-row-reverse border-t border-stone-200">
             <div class="w-full lg:w-1/2 min-h-[400px] lg:min-h-[500px] relative group overflow-hidden"
                 data-aos="fade-left" data-aos-once="false">
-                <img src="assets/img/children2.jpeg"
-                    alt="The Pomainos Seeds"
+                <img src="assets/img/children2.jpeg" alt="The Pomainos Seeds"
                     class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105">
             </div>
 
@@ -289,11 +425,11 @@
                 <h2 class="text-3xl sm:text-4xl font-heading font-black text-primary mb-6 tracking-tighter">The Pomainos
                     Seeds (TPS)</h2>
 
-                <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-6 font-light">
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 font-light">
                     The Pomainos Seeds is the outreach arm of The Pomainos Ministries dedicated to primary, secondary,
                     and tertiary institutions.
                 </p>
-                <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8 font-light">
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-light">
                     Its mission is to bring students into a vibrant relationship with Jesus Christ through relevant
                     social engagement and peer-to-peer discipleship, equipping them for success in life and ministry.
                 </p>
@@ -312,7 +448,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                 <div class="bg-white p-10 lg:p-12 rounded-3xl shadow-xl border border-stone-100 hover:shadow-2xl transition-all duration-300"
                     data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
-                    <div class="w-16 h-16 bg-blue-50 text-accent rounded-full flex items-center justify-center mb-8">
+                    <div class="w-16 h-16 bg-sky-50 text-accent rounded-full flex items-center justify-center mb-8">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
@@ -320,15 +456,15 @@
                         </svg>
                     </div>
                     <h3 class="text-3xl font-heading font-black text-primary mb-4">Eagles Breakfast Fellowship</h3>
-                    <p class="text-stone-600 leading-relaxed font-light mb-6">A mentorship and empowerment platform that
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">A mentorship and empowerment platform that
                         brings together people from different sectors of society for learning, networking, and personal
                         growth.</p>
                     <ul class="space-y-3 mb-8">
-                        <li class="flex items-center text-stone-600 text-sm"><span class="text-accent mr-3">✓</span>
+                        <li class="flex items-center text-slate-600 text-sm"><span class="text-accent mr-3">✓</span>
                             Financial management and wealth creation</li>
-                        <li class="flex items-center text-stone-600 text-sm"><span class="text-accent mr-3">✓</span>
+                        <li class="flex items-center text-slate-600 text-sm"><span class="text-accent mr-3">✓</span>
                             Leadership and personal development</li>
-                        <li class="flex items-center text-stone-600 text-sm"><span class="text-accent mr-3">✓</span>
+                        <li class="flex items-center text-slate-600 text-sm"><span class="text-accent mr-3">✓</span>
                             Work ethics and professional excellence</li>
                     </ul>
                 </div>
@@ -344,15 +480,15 @@
                     </div>
                     <h3 class="text-3xl font-heading font-black text-white mb-4">The Shepherds' Ministers' Conference
                     </h3>
-                    <p class="text-stone-300 leading-relaxed font-light mb-6">A Christian leadership and ministry
+                    <p class="text-sky-100 leading-relaxed font-light mb-6">A Christian leadership and ministry
                         training conference organized by Pomainos Ministries in partnership with Eagles Centre Church
                         Uganda. Running since 2019.</p>
                     <ul class="space-y-3 mb-8">
-                        <li class="flex items-center text-stone-300 text-sm"><span class="text-warm mr-3">✓</span> Raise
+                        <li class="flex items-center text-sky-100 text-sm"><span class="text-warm mr-3">✓</span> Raise
                             authentic and effective Christian ministers</li>
-                        <li class="flex items-center text-stone-300 text-sm"><span class="text-warm mr-3">✓</span> Equip
+                        <li class="flex items-center text-sky-100 text-sm"><span class="text-warm mr-3">✓</span> Equip
                             church leaders through discipleship and mentorship</li>
-                        <li class="flex items-center text-stone-300 text-sm"><span class="text-warm mr-3">✓</span> Build
+                        <li class="flex items-center text-sky-100 text-sm"><span class="text-warm mr-3">✓</span> Build
                             strong churches that can influence communities</li>
                     </ul>
                 </div>
@@ -369,11 +505,11 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            
+
                 <!-- Media Ministry -->
                 <div class="bg-primary p-10 lg:p-12 rounded-3xl shadow-xl border-t-4 border-warm hover:shadow-2xl transition-all duration-300"
                     data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
-            
+
                     <div class="w-16 h-16 bg-white/10 text-warm rounded-full flex items-center justify-center mb-8">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -381,205 +517,163 @@
                             </path>
                         </svg>
                     </div>
-            
+
                     <h3 class="text-3xl font-heading font-black text-white mb-4">
                         Media Ministry
                     </h3>
-            
-                    <p class="text-stone-300 leading-relaxed font-light mb-6">
+
+                    <p class="text-sky-100 leading-relaxed font-light mb-6">
                         Covering digital outreach, internet-based ministry initiatives,
                         online mentorship, radio programs, information dissemination,
                         and the promotion of ministry resources globally.
                     </p>
-            
+
                     <ul class="space-y-3">
-                        <li class="flex items-center text-stone-300 text-sm">
+                        <li class="flex items-center text-sky-100 text-sm">
                             <span class="text-warm mr-3">✓</span>
                             Digital Outreach
                         </li>
-            
-                        <li class="flex items-center text-stone-300 text-sm">
+
+                        <li class="flex items-center text-sky-100 text-sm">
                             <span class="text-warm mr-3">✓</span>
                             Radio Programs
                         </li>
-            
-                        <li class="flex items-center text-stone-300 text-sm">
+
+                        <li class="flex items-center text-sky-100 text-sm">
                             <span class="text-warm mr-3">✓</span>
                             Online Mentorship
                         </li>
                     </ul>
                 </div>
-            
+
                 <!-- Publishing Line -->
                 <div class="bg-white p-10 lg:p-12 rounded-3xl shadow-xl border-t-4 border-accent hover:shadow-2xl transition-all duration-300"
                     data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
-            
-                    <div class="w-16 h-16 bg-blue-50 text-accent rounded-full flex items-center justify-center mb-8">
+
+                    <div class="w-16 h-16 bg-sky-50 text-accent rounded-full flex items-center justify-center mb-8">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
                             </path>
                         </svg>
                     </div>
-            
+
                     <h3 class="text-3xl font-heading font-black text-primary mb-4">
                         Publishing Line
                     </h3>
-            
-                    <p class="text-stone-600 leading-relaxed font-light mb-6">
+
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
                         Overseeing the distribution of ministry resources including
                         <em>The Shepherd's Voice</em> devotional, ministry books,
                         evangelistic tracts, and training materials.
                     </p>
-            
+
                     <ul class="space-y-3">
-                        <li class="flex items-center text-stone-600 text-sm">
+                        <li class="flex items-center text-slate-600 text-sm">
                             <span class="text-accent mr-3">✓</span>
                             Shepherd's Voice Devotional
                         </li>
-            
-                        <li class="flex items-center text-stone-600 text-sm">
+
+                        <li class="flex items-center text-slate-600 text-sm">
                             <span class="text-accent mr-3">✓</span>
                             Ministry Books
                         </li>
-            
-                        <li class="flex items-center text-stone-600 text-sm">
+
+                        <li class="flex items-center text-slate-600 text-sm">
                             <span class="text-accent mr-3">✓</span>
                             Evangelistic Tracts
                         </li>
-            
-                        <li class="flex items-center text-stone-600 text-sm">
+
+                        <li class="flex items-center text-slate-600 text-sm">
                             <span class="text-accent mr-3">✓</span>
                             Training Materials
                         </li>
                     </ul>
                 </div>
-            
-            </div>
-        </div>
-    </section>
-
-    <section class="py-24 lg:py-32 bg-surface relative z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 lg:mb-20" data-aos="fade-up" data-aos-once="false">
-                <span class="text-warm font-bold tracking-widest uppercase text-sm mb-4 block">Support The Vision</span>
-                <h2 class="text-4xl md:text-5xl font-heading font-black text-primary tracking-tighter">Giving &
-                    Partnership</h2>
-                <p class="mt-6 text-lg text-stone-600 max-w-2xl mx-auto font-light leading-relaxed">
-                    Your generous support enables us to spread the gospel, build the church, and support our community.
-                    Partner with The Pomainos Ministries today.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-                <div class="bg-white rounded-3xl p-8 lg:p-10 border border-stone-100 hover:shadow-2xl transition-all duration-300 group flex flex-col text-center"
-                    data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
-                    <div
-                        class="w-20 h-20 bg-surface-alt rounded-full flex items-center justify-center text-accent mx-auto mb-6 shadow-sm border border-stone-200 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-heading font-extrabold text-primary mb-4">Worship Through Giving</h3>
-                    <p class="text-stone-500 text-sm leading-relaxed mb-8 font-light flex-1">
-                        Support the day-to-day operations of the church through your <strong>Tithes</strong>,
-                        <strong>Love Offerings</strong>, and <strong>Seeds of Faith</strong>.
-                    </p>
-                    <a href="#"
-                        class="inline-block bg-white border-2 border-accent text-accent px-8 py-3 rounded-full font-bold hover:bg-accent hover:text-white transition-colors duration-300 uppercase tracking-widest text-xs w-full">
-                        Give Online
-                    </a>
-                </div>
-
-                <div class="bg-primary rounded-3xl p-8 lg:p-10 border-t-4 border-warm shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col text-center transform lg:-translate-y-4"
-                    data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
-                    <div
-                        class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center text-warm mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-heading font-extrabold text-white mb-4">Media & Publishing</h3>
-                    <p class="text-stone-300 text-sm leading-relaxed mb-8 font-light flex-1">
-                        Partner with us to fund <strong>The Shepherd's Voice Devotional</strong> production,
-                        <strong>Radio Programs</strong>, and <strong>Youth Reading Materials</strong>.
-                    </p>
-                    <a href="#"
-                        class="inline-block bg-warm text-white px-8 py-3 rounded-full font-bold hover:bg-yellow-600 transition-colors duration-300 uppercase tracking-widest text-xs w-full">
-                        Partner Now
-                    </a>
-                </div>
-
-                <div class="bg-white rounded-3xl p-8 lg:p-10 border border-stone-100 hover:shadow-2xl transition-all duration-300 group flex flex-col text-center"
-                    data-aos="fade-up" data-aos-delay="300" data-aos-once="false">
-                    <div
-                        class="w-20 h-20 bg-surface-alt rounded-full flex items-center justify-center text-accent mx-auto mb-6 shadow-sm border border-stone-200 group-hover:scale-110 transition-transform duration-300">
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-heading font-extrabold text-primary mb-4">Building Projects</h3>
-                    <p class="text-stone-500 text-sm leading-relaxed mb-8 font-light flex-1">
-                        Help us expand our physical capacity and establish permanent fellowship centers across nations
-                        through our <strong>Church Construction Projects</strong>.
-                    </p>
-                    <a href="#"
-                        class="inline-block bg-white border-2 border-accent text-accent px-8 py-3 rounded-full font-bold hover:bg-accent hover:text-white transition-colors duration-300 uppercase tracking-widest text-xs w-full">
-                        Support Building
-                    </a>
-                </div>
 
             </div>
         </div>
     </section>
 
-    <section class="py-24 bg-surface-alt border-y border-stone-200 relative z-20">
+    <!-- Vibrant Sky Blue Newsletter Section -->
+    <section class="py-24 bg-accent relative z-20">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-once="false">
             <div
-                class="w-16 h-16 bg-white shadow-sm rounded-full flex items-center justify-center mx-auto mb-6 text-warm border border-stone-200 hover:scale-110 transition-transform duration-300">
+                class="w-16 h-16 bg-white/20 shadow-sm rounded-full flex items-center justify-center mx-auto mb-6 text-white hover:scale-110 transition-transform duration-300">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
                     </path>
                 </svg>
             </div>
-            <h2 class="text-3xl md:text-4xl font-heading font-black text-primary mb-4 tracking-tighter">Stay Connected
+            <h2 class="text-3xl md:text-4xl font-heading font-black text-white mb-4 tracking-tighter">Stay Connected
             </h2>
-            <p class="text-base sm:text-lg text-stone-600 mb-10 font-light max-w-2xl mx-auto">
+            <p class="text-base sm:text-lg text-sky-100 mb-10 font-light max-w-2xl mx-auto">
                 Subscribe to our newsletter to receive the latest updates, event details, and The Shepherd's Voice
                 devotional directly in your inbox.
             </p>
             <form class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
                 <input type="email" placeholder="Enter your email address"
-                    class="flex-1 px-6 py-4 text-base bg-white border border-stone-300 rounded-full focus:outline-none focus:border-warm focus:ring-2 focus:ring-warm/20 transition-all shadow-sm">
+                    class="flex-1 px-6 py-4 text-base bg-white border-0 rounded-full focus:outline-none focus:ring-4 focus:ring-primary/20 transition-all shadow-sm text-primary">
                 <button type="submit"
-                    class="bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-accent transition-all duration-300 uppercase tracking-widest text-sm shadow-md hover:shadow-lg transform hover:-translate-y-1 mt-2 sm:mt-0">Subscribe</button>
+                    class="bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-warm transition-all duration-300 uppercase tracking-widest text-sm shadow-md hover:shadow-lg transform hover:-translate-y-1 mt-2 sm:mt-0">Subscribe</button>
             </form>
         </div>
     </section>
 
-    <footer class="bg-[#151312] text-white pt-20 pb-10 relative z-20">
+    <!-- Global Footer -->
+    <footer class="bg-primary text-white pt-20 pb-10 relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12 mb-16">
                 <div class="col-span-1 sm:col-span-2 md:col-span-1">
                     <span
                         class="font-heading font-black text-white text-2xl mb-4 block tracking-tighter hover:text-warm transition-colors cursor-pointer">EAGLES
                         CENTRE</span>
-                    <p class="text-stone-400 text-sm leading-relaxed mb-6 font-light">
+                    <p class="text-sky-200 text-sm leading-relaxed mb-6 font-light">
                         Raising a People Who Reflect God's Image. A branch of The Pomainos Ministries located in Uganda.
                     </p>
+
+                    <!-- Social Media Links -->
+                    <div class="flex space-x-5 mt-8">
+                        <a href="#"
+                            class="text-sky-200 hover:text-white transition-colors transform hover:scale-110 duration-200"
+                            aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="text-sky-200 hover:text-white transition-colors transform hover:scale-110 duration-200"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.203 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="text-sky-200 hover:text-white transition-colors transform hover:scale-110 duration-200"
+                            aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="text-sky-200 hover:text-white transition-colors transform hover:scale-110 duration-200"
+                            aria-label="TikTok">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.78-1.15 5.54-3.33 7.31-1.92 1.57-4.48 2.27-6.88 1.88-2.62-.4-5.06-2.13-6.19-4.57-1.15-2.45-1.04-5.4.15-7.76 1.11-2.18 3.12-3.85 5.5-4.47 2.05-.53 4.26-.37 6.18.51.14.07.28.14.41.22v4.29c-1.3-.87-2.92-1.19-4.46-.86-1.57.34-2.95 1.43-3.6 2.88-.67 1.48-.61 3.28.16 4.69.75 1.35 2.19 2.31 3.73 2.5 1.63.2 3.32-.24 4.54-1.33 1.25-1.13 1.95-2.8 1.96-4.51.02-5.74.01-11.49.02-17.23z" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <div>
                     <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Quick Links
                     </h4>
-                    <ul class="space-y-4 text-sm text-stone-400 font-medium">
+                    <ul class="space-y-4 text-sm text-sky-200 font-medium">
                         <li><a href="index.html"
                                 class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Home</a>
                         </li>
@@ -592,6 +686,9 @@
                         <li><a href="events.html"
                                 class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Events</a>
                         </li>
+                        <li><a href="gallery.html"
+                                class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Gallery</a>
+                        </li>
                         <li><a href="contact.html"
                                 class="hover:text-warm transition-colors block transform hover:translate-x-1 duration-200">Contact</a>
                         </li>
@@ -601,7 +698,7 @@
                 <div>
                     <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Service Times
                     </h4>
-                    <ul class="space-y-4 text-sm text-stone-400 font-medium">
+                    <ul class="space-y-4 text-sm text-sky-200 font-medium">
                         <li class="hover:text-white transition-colors"><span class="text-white block sm:inline">Sunday
                                 Life Class:</span> 9:00 AM EAT</li>
                         <li class="hover:text-white transition-colors"><span
@@ -612,22 +709,22 @@
                 </div>
 
                 <div>
-                    <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Our Location
+                    <h4 class="font-heading font-bold text-white mb-6 uppercase tracking-widest text-sm">Our Locations
                     </h4>
-                    <p class="text-sm text-stone-400 font-medium leading-relaxed hover:text-white transition-colors">
-                        Eagles Centre Church<br>
-                        Mbarara, Western Uganda<br>
-                        Branch: Kampala, Uganda
+                    <p class="text-sm text-sky-200 font-medium leading-relaxed hover:text-white transition-colors">
+                        HQ: Mbarara, Western Uganda<br>
+                        Branch: Kampala, Uganda<br>
+                        Branch: Gulu, Uganda
                     </p>
                 </div>
             </div>
 
             <div
                 class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-                <p class="text-sm text-stone-500 font-light hover:text-stone-300 transition-colors cursor-default">
+                <p class="text-sm text-sky-300 font-light hover:text-sky-100 transition-colors cursor-default">
                     &copy; 2026 Eagles Centre Church Uganda. All rights reserved.
                 </p>
-                <p class="text-sm text-stone-500 font-light hover:text-stone-300 transition-colors cursor-default">
+                <p class="text-sm text-sky-300 font-light hover:text-sky-100 transition-colors cursor-default">
                     The Pomainos Ministries
                 </p>
             </div>
